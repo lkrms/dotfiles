@@ -1,6 +1,14 @@
 {
-	"disableNotificationSound": true,
-	"disableNotificationWindowFlash": true,
-	"watchConfigFile": true,
-	"customCSSName": "compactDark"
+  "appearance": {
+    "cssName": "compactDark"
+  },
+  "development": {
+    "watchConfigFile": true
+  },
+  "notifications": {
+    "sound": {
+      "enabled": false
+    },
+    "windowFlash": false
+  }
 }

@@ -30,3 +30,18 @@ function ffmpeg-pan-image-left-to-right() {
             -movflags +faststart \
             "${1%.*}_pan.mp4"
 }
+
+# ffmpeg-flac-to-mp3 [<file>...]
+function ffmpeg-flac-to-mp3() { (
+    shopt -s globstar nullglob
+    (($#)) || set -- **/*.flac
+    for f in "$@"; do
+        lk_tty_run_detail ffmpeg \
+            -i "$f" \
+            -codec:a libmp3lame \
+            -q:a 0 \
+            "${f%.flac}.mp3" &&
+            touch -r "$f" "${f%.flac}.mp3" ||
+            break
+    done
+); }
